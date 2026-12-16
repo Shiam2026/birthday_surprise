@@ -1,0 +1,63 @@
+/* Surprise Editor v0.1 — styles */
+.ed-ui, .ed-ui * { box-sizing: border-box; font-family: 'Hind Siliguri', 'Poppins', system-ui, sans-serif; }
+
+.ed-launch {
+  position: fixed; right: 14px; bottom: 14px; z-index: 99998;
+  border: 0; cursor: pointer; color: #fff; font-size: 15px; font-weight: 600;
+  padding: 12px 18px; border-radius: 999px;
+  background: linear-gradient(135deg, #ff4d8d, #7c4dff);
+  box-shadow: 0 8px 24px rgba(124, 77, 255, .45);
+}
+.ed-launch:hover { transform: translateY(-1px); }
+
+.ed-bar {
+  position: fixed; left: 0; right: 0; margin: 0 auto; width: fit-content; bottom: 14px; z-index: 99999;
+  display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap;
+  background: rgba(28, 18, 48, .94); color: #fff; padding: 10px 14px; border-radius: 22px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .4); max-width: 96vw;
+}
+.ed-label { min-width: 92px; text-align: center; font-size: 14px; font-weight: 600; }
+.ed-btn {
+  border: 0; cursor: pointer; color: #fff; font-size: 14px; font-weight: 600;
+  padding: 9px 14px; border-radius: 999px; background: rgba(255, 255, 255, .16);
+}
+.ed-btn:hover { background: rgba(255, 255, 255, .26); }
+.ed-ghost { background: transparent; border: 1px solid rgba(255, 255, 255, .35); }
+.ed-main { background: linear-gradient(135deg, #ff4d8d, #ff8a50); }
+
+.ed-hint {
+  position: fixed; top: 10px; left: 0; right: 0; margin: 0 auto; width: fit-content; z-index: 99997;
+  background: rgba(28, 18, 48, .92); color: #fff; font-size: 13px; line-height: 1.4;
+  padding: 8px 14px; border-radius: 14px; text-align: center; max-width: 94vw;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .3); pointer-events: none;
+}
+
+.ed-toast {
+  position: fixed; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 18px; transform: translateY(-160%); z-index: 100000;
+  background: #1f9d55; color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 14px;
+  max-width: 92vw; text-align: center; transition: transform .35s ease; box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+}
+.ed-toast.show { transform: translateY(0); }
+
+.ed-modal {
+  position: fixed; inset: 0; z-index: 100001; background: rgba(0, 0, 0, .55);
+  display: flex; align-items: center; justify-content: center;
+}
+.ed-modal-box {
+  background: #fff; color: #222; width: min(92vw, 360px); padding: 18px; border-radius: 18px;
+  display: flex; flex-direction: column; gap: 12px; font-size: 15px;
+}
+.ed-modal-box input { padding: 11px 12px; font-size: 16px; border: 2px solid #e4d8ff; border-radius: 12px; outline: none; }
+.ed-modal-box input:focus { border-color: #7c4dff; }
+.ed-modal-box .ed-btn { color: #333; background: #eee; }
+.ed-modal-box .ed-main { color: #fff; }
+.ed-modal-box .ed-ghost { border-color: #ccc; }
+.ed-row { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* এডিট মোডে এলিমেন্ট হাইলাইট */
+body.ed-on { padding-bottom: 90px; }
+body.ed-on [data-eid][contenteditable] { cursor: text; border-radius: 6px; outline: 1px dashed rgba(255, 77, 141, .45); outline-offset: 2px; }
+body.ed-on [data-eid][contenteditable]:hover { outline: 2px dashed #ff4d8d; background: rgba(255, 77, 141, .08); }
+body.ed-on [data-eid][contenteditable]:focus { outline: 2px solid #ff4d8d; background: rgba(255, 255, 255, .18); }
+body.ed-on img[data-eid] { cursor: pointer; outline: 3px dashed #29b6f6; outline-offset: 3px; }
+body.ed-on button[data-eid] { cursor: pointer; outline: 2px dashed #ffb300; outline-offset: 3px; }
